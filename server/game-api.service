@@ -1,0 +1,23 @@
+[Unit]
+Description=Mengchong game API (梦幻萌宠大作战)
+After=network.target
+
+[Service]
+Type=simple
+User=admin
+Group=admin
+WorkingDirectory=/opt/game-api
+Environment=HOST=127.0.0.1
+Environment=PORT=8091
+Environment=DB_PATH=/var/lib/game-api/game.db
+Environment=NODE_ENV=production
+EnvironmentFile=-/etc/game-api/smtp.env
+ExecStart=/usr/local/bin/node /opt/game-api/server.js
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target
